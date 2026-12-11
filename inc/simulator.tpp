@@ -100,7 +100,7 @@ inline void PICsimulator::Simulator<dim>::run() {
         collision_handler.apply_collisions();
         collision_timer.toc();
 
-        #ifdef EXTRA_OUTPUTS
+        #if EXTRA_OUTPUTS
         // to check the kinetic enegies
         double total_kinetic_energy(0.);
         double sum_particles_kinetic_energy(0.);
@@ -138,10 +138,10 @@ inline void PICsimulator::Simulator<dim>::run() {
         }
         out_kinetic_energy.write_row(
             {i*dt, total_kinetic_energy, sum_particles_kinetic_energy});
+        #endif
 
         // print data to files
         print_data_to_files(i);
-        #endif
 
     } // end of time loop
 

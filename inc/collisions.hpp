@@ -147,7 +147,7 @@ namespace PICsimulator {
         /// maximum value between the cross section and the relative velocity
         double sigma_cr_max;
 
-        #ifdef EXTRA_OUTPUTS
+        #if EXTRA_OUTPUTS
             CSVoutput out_iterations{"outputs/collisions_it.csv", {"P_coll", "F_correction", "sigma", "sigma/sigma_cr_max"}};
             CSVoutput out_n_coll{"outputs/n_coll.csv", {"N_coll_max", "N_pait_tested", "N_pic_tot"}};    
         #endif
@@ -328,7 +328,7 @@ namespace PICsimulator {
                 N_pair_tested = N_coll_max;
             }
 
-            #ifdef EXTRA_OUTPUTS
+            #if EXTRA_OUTPUTS
             out_n_coll.write_row({
                 static_cast<double>(N_coll_max), 
                 static_cast<double>(N_pair_tested), 
@@ -426,7 +426,7 @@ namespace PICsimulator {
         // compute collision probability
         double P_coll = (F_correction * sigma * cr_norm )/ sigma_cr_max;
 
-        #ifdef EXTRA_OUTPUTS
+        #if EXTRA_OUTPUTS
         out_iterations.write_row({P_coll, F_correction, 
             sigma*cr_norm, sigma*cr_norm/sigma_cr_max});
         #endif

@@ -62,7 +62,7 @@
 // if you would like to check if the simulation make sense. For example, you 
 // would like to have P_coll (collision probability) that do not exceed 20%, 
 // according to Boyd (chapter 6)
-#ifdef EXTRA_OUTPUTS
+#if EXTRA_OUTPUTS
     class CSVoutput{
     public:
         // filename: CSV file path

@@ -189,7 +189,7 @@ namespace PICsimulator
         /// particles and computes new force field.
         Streaming<dim> streaming_algorithm;
 
-        #ifdef EXTRA_OUTPUTS
+        #if EXTRA_OUTPUTS
         CSVoutput out_kinetic_energy{"outputs/total_kinetic_energy.csv",
             {"time", "total_kinetic_energy", "sum_particles_kinetic_energy"}};
         CSVoutput out_velocities{"outputs/velocities.csv", 
