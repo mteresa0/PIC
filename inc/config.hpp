@@ -19,6 +19,7 @@ struct Config {
     std::string multispecies_file;
     std::string multispecies_name;
     unsigned int grid_refinement;
+    unsigned int seed;
 
     Config(const std::string & );
 };
@@ -52,6 +53,8 @@ inline Config::Config(const std::string & filename)
     multispecies_name = j.at("multispecies_name").get<std::string>();
 
     grid_refinement = j.at("grid_refinement").get<unsigned int>();
+
+    seed = j.value("seed", 0u);
 }
 
 #endif // CONFIG

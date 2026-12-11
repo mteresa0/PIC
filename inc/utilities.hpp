@@ -340,21 +340,26 @@ namespace PICsimulator {
 
     namespace Random {
 
-        /// @brief random device
-        std::random_device rd;
-
         /// @brief random number generator
-        std::mt19937 gen(rd());
+        inline std::mt19937 gen{};
 
         /// @brief uniform distribution: [0, 1)
-        std::uniform_real_distribution<double> uniform_distribution{0., 1.};
+        inline std::uniform_real_distribution<double> uniform_distribution{0., 1.};
 
         /// @brief uniform distribution: [0, 1)
-        std::normal_distribution<double> normal_distribution{0., 1.};
+        inline std::normal_distribution<double> normal_distribution{0., 1.};
+
+        /// @brief set generator seed and resets the distribution objects
+        /// @param seed 
+        inline void set_seed(const unsigned int seed){
+            gen.seed(seed);
+            uniform_distribution.reset();
+            normal_distribution.reset();
+        }
 
         /// @brief returns a random double drawn for a uniform distribution 
         /// from 0 to 1.
-        double rnd_uniform(){
+        inline double rnd_uniform(){
             return uniform_distribution(gen);
         };
 
@@ -362,13 +367,13 @@ namespace PICsimulator {
         /// from a to b
         /// @param a left extreme
         /// @param b right extreme
-        double rnd_uniform(const double& a, const double& b) {
+        inline double rnd_uniform(const double& a, const double& b) {
             return rnd_uniform()*(b-a) + a;
         }
 
         /// @brief returns a random double drawn from a normal distibution 
         /// with 0 mean and std of 1.
-        double rnd_gaussian(){
+        inline double rnd_gaussian(){
             return normal_distribution(gen);
         }
 
@@ -376,7 +381,7 @@ namespace PICsimulator {
         /// with mu mean and std of sigma.
         /// @param mu mean
         /// @param sigma standard deviation
-        double rnd_gaussian(const double & mu, const double & sigma){
+        inline double rnd_gaussian(const double & mu, const double & sigma){
             return rnd_gaussian()*sigma + mu;
         }
 

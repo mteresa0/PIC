@@ -117,6 +117,8 @@ namespace PICsimulator
         /// @brief flag to check if the simulator is initialized
         bool initialized = false;
 
+        unsigned int seed = 0u;
+
         // simulation parameters
 
         // /// @brief number of particles in the simulation

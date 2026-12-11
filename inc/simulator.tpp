@@ -12,6 +12,7 @@
 
 template<int dim>
 inline PICsimulator::Simulator<dim>::Simulator(Config & c, const Domain::DomainData<dim> &domain_data_):
+seed(c.seed),
 dt(c.dt),
 T(dt*c.n_timesteps),
 species(c.multispecies_file, c.multispecies_name, domain_data_.volume()),
@@ -275,6 +276,10 @@ inline void PICsimulator::Simulator<dim>::initialize()
         << "=====================================================================\n";
         return;  
     }
+
+    // initialize seed
+    Random::set_seed(seed);
+    LOGVAR("seed", seed);
 
     // initialize particles handlers
     for (unsigned int i = 0; i<n_species; ++i){
