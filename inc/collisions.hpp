@@ -1,7 +1,8 @@
 /**
  * @file collisions.hpp
  * @author Maria Teresa Cazzola 
- * @brief Collisions kernels (HardShpere, ) and the collision algorithm are implemented here.
+ * @brief Collisions kernels (HardShpere, ) and 
+ * the collision algorithm are implemented here.
  * @version 0.1
  * @date 2025-04-29
  * 
@@ -217,7 +218,7 @@ namespace PICsimulator {
         }
 
         LOG("\n-------- set ref diameters ----------\n");
-        LOGVEC("d_ref", d12, M);
+        LOGVEC("cross section", d12, M);
 
         LOG("\n-------- diameters species ----------\n"
          << "d_ref =  " << ms[0].get_diameter());
@@ -314,6 +315,7 @@ namespace PICsimulator {
             // get the volume of the cell
             auto cell_volume = cell->measure();
 
+            // TODO: find how to implement with different weights.
             const double weight = ms[0].get_weight();
 
             // compute number of collisions
@@ -388,9 +390,9 @@ namespace PICsimulator {
                     auto it_j = std::next(pic_begin2, j);
 
                     k += try_collision(it_i, it_j, ind_comb, F_correction);
-                }
-            }}
-        }
+                } // collision loop
+            }} // species pair loop
+        } // cell for loop
     } // end apply_collisions
 
     template <int dim, class T>
