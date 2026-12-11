@@ -58,14 +58,11 @@ namespace PICsimulator
         using ph_type = dealii::Particles::ParticleHandler<dim>;
 
         /// @brief Constructor of the Simulator class
-        /// @param dt_ time step
-        /// @param T_ total simulation time
-        /// @param species_ species
+        /// @param config simulation parameters read from the input file
         /// @param domain_data_ domain data object
         explicit Simulator(
             Config & config,
-            const Domain::DomainData<dim> &domain_data_ =
-                Domain::ReflectiveDomain<dim>());
+            const Domain::DomainData<dim> &domain_data_);
 
         /// @brief Constructor of the Simulator class
         /// @param dt_ time step
@@ -73,25 +70,14 @@ namespace PICsimulator
         /// @param species_ species
         /// @param domain_data_ domain data object
         Simulator(
-            const double &dt_ = 1e-8,
-            const double &T_ = 1e-5,
-            const species_type &species_ = species_type(),
-            const Domain::DomainData<dim> &domain_data_ =
-                Domain::ReflectiveDomain<dim>());
+            const double &dt_,
+            const double &T_,
+            const species_type &species_,
+            const Domain::DomainData<dim> &domain_data_);
 
         /// @brief run the simulation
         /// This is the method in which the simulatotion loop is defined.
         void run();
-
-        // /////////// test
-        // void solve_test(){
-        //     initialize();
-        //     field_solver.initialize();
-        //     field_solver.initialize_accelerations();
-
-        //     print_data_to_files(0);
-        // };
-        // ///////////
 
         /// @brief Destructor of the Simulator class
         ~Simulator() = default;
