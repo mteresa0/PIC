@@ -14,7 +14,7 @@ template<int dim>
 inline PICsimulator::Simulator<dim>::Simulator(Config & c, const Domain::DomainData<dim> &domain_data_):
 seed(c.seed),
 dt(c.dt),
-T(dt*c.n_timesteps),
+nt(c.n_timesteps),
 species(c.multispecies_file, c.multispecies_name, domain_data_.volume()),
 n_species(species.n_species()),
 grid_refinement(c.grid_refinement),
@@ -30,11 +30,11 @@ streaming_algorithm(dt,field_solver, particle_handlers)
 template<int dim>
 inline PICsimulator::Simulator<dim>::Simulator(
     const double &dt_,
-    const double &T_,
+    const unsigned int &nt_,
     const species_type &species_,
     const Domain::DomainData<dim> &domain_data_):
 dt(dt_),
-T(T_),
+nt(nt_),
 species(std::move(species_)),
 n_species(species.n_species()),
 grid_refinement(4),
@@ -52,8 +52,6 @@ inline void PICsimulator::Simulator<dim>::run() {
     LOGTITLE("starting initialization");
     initialize();
 
-    unsigned int NT = T/dt;
-
     // TODO: add option to not run timers
     Timers::Timer timer;
     Timers::Cumulative_Timer sorting_timer;
@@ -64,7 +62,7 @@ inline void PICsimulator::Simulator<dim>::run() {
     LOGTITLE("starting simulation");
     timer.tic();
 
-    for(unsigned int i = 1; i<NT; ++i){
+    for(unsigned int i = 1; i<=nt; ++i){
         velocity_type sum_vels;
 
         LOG("time step: " << i );
@@ -318,7 +316,7 @@ inline void PICsimulator::Simulator<dim>::initialize()
         LOGVAR("Mean cell volume", mean_cell_volume);
         LOGVAR("Domain volume", volume_domain);
         LOGVAR("Timestep length", dt);
-        LOGVAR("Number of timesteps", T/dt);
+        LOGVAR("Number of timesteps", nt);
     }
 
     // initialize collisions

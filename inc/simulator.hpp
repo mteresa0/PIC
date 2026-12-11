@@ -66,12 +66,12 @@ namespace PICsimulator
 
         /// @brief Constructor of the Simulator class
         /// @param dt_ time step
-        /// @param T_ total simulation time
+        /// @param nt_ number of timesteps
         /// @param species_ species
         /// @param domain_data_ domain data object
         Simulator(
             const double &dt_,
-            const double &T_,
+            const unsigned int &nt_,
             const species_type &species_,
             const Domain::DomainData<dim> &domain_data_);
 
@@ -127,8 +127,8 @@ namespace PICsimulator
         /// @brief time step
         const double dt;
 
-        /// @brief total simulation time
-        const double T;
+        /// @brief number of timesteps
+        const unsigned int nt;
 
         /// species
         species_type species;
