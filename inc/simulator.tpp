@@ -63,7 +63,6 @@ inline void PICsimulator::Simulator<dim>::run() {
     timer.tic();
 
     for(unsigned int i = 1; i<=nt; ++i){
-        velocity_type sum_vels;
 
         LOG("time step: " << i );
 
@@ -99,43 +98,48 @@ inline void PICsimulator::Simulator<dim>::run() {
         collision_timer.toc();
 
         #if EXTRA_OUTPUTS
-        // to check the kinetic enegies
-        double total_kinetic_energy(0.);
-        double sum_particles_kinetic_energy(0.);
         {
+            // to check the kinetic enegies
+            double total_kinetic_energy(0.);
+            double sum_particles_kinetic_energy(0.);
+            velocity_type momentum;
+            double sum_mass = 0;
+        
             unsigned int it_ph = 0;
             for (auto & ph : particle_handlers) {
                 for (auto it = ph.begin(); it!=ph.end(); ++it)
                 {
-                    // Point<dim> position(it->get_location());
                     velocity_type velocity(get_velocity_from_properties(it));
                     // initialize |v|^2
                     double v2 = velocity[0]*velocity[0]+velocity[1]*velocity[1];
+
                     // save velocity components
                     if constexpr (dim==2)
                         out_velocities.write_row(
-                        {i*dt, it_ph, velocity[0], velocity[1]});
+                        {i*dt, static_cast<double>(it_ph), velocity[0], velocity[1]});
                     else {
                         out_velocities.write_row(
-                        {i*dt, it_ph, velocity[0], velocity[1], velocity[2]});
-                        v2 += velocity[2]*velocity[2];
+                        {i*dt, static_cast<double>(it_ph), velocity[0], velocity[1], velocity[2]});
+                        v2 += velocity[2]*velocity[2];  // update v2 if dim==3
                     }
-                    // save kinetic energy per particle
-                    double ke = species[it_ph].get_mass() * v2;
-                    sum_particles_kinetic_energy += ke;
-                    sum_vels += velocity;
 
-                }
-                double sumvel2 = sum_vels[0]*sum_vels[0]+sum_vels[1]*sum_vels[1];
-                if constexpr (dim>2)
-                    sumvel2+= sum_vels[2]*sum_vels[2];
-                total_kinetic_energy = ph.n_global_particles() * 
-                    species[it_ph].get_mass() * sumvel2;
+                    // save kinetic energy per particle
+                    double ke = 0.5 * species[it_ph].get_mass() * v2;
+                    sum_particles_kinetic_energy += ke;
+                    momentum += species[it_ph].get_mass()*velocity;
+                }// end particles loop
+                sum_mass+=ph.n_global_particles()*species[it_ph].get_mass();
                 ++it_ph;
-            }
+            }// end species loop
+            
+            // compute norm of momentum
+            double norm_mom_2 = momentum[0]*momentum[0]+momentum[1]*momentum[1];
+            if constexpr (dim>2) norm_mom_2 += momentum[2]*momentum[2];
+            total_kinetic_energy = 0.5 * norm_mom_2 / sum_mass;
+            
+            out_kinetic_energy.write_row(
+                {i*dt, total_kinetic_energy, sum_particles_kinetic_energy});
         }
-        out_kinetic_energy.write_row(
-            {i*dt, total_kinetic_energy, sum_particles_kinetic_energy});
         #endif
 
         // print data to files
