@@ -120,3 +120,6 @@ for i in range(0, N):
 view.ResetCamera()
 Render()
 
+scene = GetAnimationScene()
+scene.UpdateAnimationUsingDataTimeSteps()
+scene.PlayMode = 'Snap To TimeSteps'
